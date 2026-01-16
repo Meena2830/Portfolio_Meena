@@ -1,56 +1,56 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { MdEmail, MdPhone, MdLocationOn, MdWeb } from 'react-icons/md';
-import { FaLinkedin, FaGithub } from 'react-icons/fa';
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import { MdEmail, MdPhone, MdLocationOn, MdWeb } from "react-icons/md";
+import { FaLinkedin, FaGithub } from "react-icons/fa";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: ''
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
   });
 
   const handleChange = (e) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     });
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
     // Handle form submission here
-    console.log('Form submitted:', formData);
+    console.log("Form submitted:", formData);
     // Reset form
-    setFormData({ name: '', email: '', subject: '', message: '' });
+    setFormData({ name: "", email: "", subject: "", message: "" });
   };
 
   const contactInfo = [
     {
       icon: <MdEmail size={20} />,
-      title: 'Email',
-      value: 'meenasethuraman30@gmail.com',
-      link: 'mailto:meenasethuraman30@gmail.com'
+      title: "Email",
+      value: "meenasethuraman30@gmail.com",
+      link: "mailto:meenasethuraman30@gmail.com",
     },
     {
       icon: <MdPhone size={20} />,
-      title: 'Phone',
-      value: '+91 9384594455',
-      link: 'tel:+919384594455'
+      title: "Phone",
+      value: "+91 9384594455",
+      link: "tel:+919384594455",
     },
     {
       icon: <MdLocationOn size={20} />,
-      title: 'Location',
-      value: 'Chennai, India',
-      link: '#'
+      title: "Location",
+      value: "Chennai, India",
+      link: "#",
     },
     {
       icon: <MdWeb size={20} />,
-      title: 'Portfolio',
-      value: 'meenaportfolio.netlify.app',
-      link: 'https://meenaportfolio.netlify.app/'
-    }
+      title: "Portfolio",
+      value: "meenaportfolio.netlify.app",
+      link: "https://meenaportfolio.netlify.app/",
+    },
   ];
 
   return (
@@ -68,8 +68,9 @@ const Contact = () => {
           </h2>
           <div className="w-20 h-1 bg-gradient-to-r from-blue-400 to-purple-400 mx-auto"></div>
           <p className="text-lg text-gray-300 mt-4 max-w-2xl mx-auto">
-            I'm always open to discussing new opportunities, interesting projects, or just having a chat about technology.
-            Feel free to reach out!
+            I'm always open to discussing new opportunities, interesting
+            projects, or just having a chat about technology. Feel free to reach
+            out!
           </p>
         </motion.div>
 
@@ -83,7 +84,9 @@ const Contact = () => {
             className="space-y-8"
           >
             <div>
-              <h3 className="text-2xl font-bold text-white mb-6">Let's Connect</h3>
+              <h3 className="text-2xl font-bold text-white mb-6">
+                Let's Connect
+              </h3>
               <div className="space-y-6">
                 {contactInfo.map((info, index) => (
                   <motion.div
@@ -102,12 +105,18 @@ const Contact = () => {
                     </motion.div>
                     <div>
                       <h4 className="font-semibold text-white">{info.title}</h4>
-                      {info.link !== '#' ? (
+                      {info.link !== "#" ? (
                         <a
                           href={info.link}
                           className="text-gray-100 hover:text-blue-300 transition-colors"
-                          target={info.link.startsWith('http') ? '_blank' : undefined}
-                          rel={info.link.startsWith('http') ? 'noopener noreferrer' : undefined}
+                          target={
+                            info.link.startsWith("http") ? "_blank" : undefined
+                          }
+                          rel={
+                            info.link.startsWith("http")
+                              ? "noopener noreferrer"
+                              : undefined
+                          }
                         >
                           {info.value}
                         </a>
@@ -127,7 +136,9 @@ const Contact = () => {
               transition={{ duration: 0.8, delay: 0.4 }}
               viewport={{ once: true }}
             >
-              <h4 className="text-lg font-semibold text-white mb-4">Follow Me</h4>
+              <h4 className="text-lg font-semibold text-white mb-4">
+                Follow Me
+              </h4>
               <div className="flex space-x-4">
                 <motion.a
                   href="https://linkedin.com/in/meena-s"
@@ -168,9 +179,14 @@ const Contact = () => {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
             className="bg-gray-800 rounded-xl shadow-lg p-8"
-            whileHover={{ y: -3, boxShadow: "0 15px 35px -8px rgba(0, 0, 0, 0.4)" }}
+            whileHover={{
+              y: -3,
+              boxShadow: "0 15px 35px -8px rgba(0, 0, 0, 0.4)",
+            }}
           >
-            <h3 className="text-2xl font-bold text-white mb-6">Send a Message</h3>
+            <h3 className="text-2xl font-bold text-white mb-6">
+              Send a Message
+            </h3>
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <motion.div
@@ -179,7 +195,10 @@ const Contact = () => {
                   transition={{ duration: 0.5, delay: 0.1 }}
                   viewport={{ once: true }}
                 >
-                  <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-2">
+                  <label
+                    htmlFor="name"
+                    className="block text-sm font-medium text-gray-300 mb-2"
+                  >
                     Name
                   </label>
                   <input
@@ -199,7 +218,10 @@ const Contact = () => {
                   transition={{ duration: 0.5, delay: 0.2 }}
                   viewport={{ once: true }}
                 >
-                  <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-2">
+                  <label
+                    htmlFor="email"
+                    className="block text-sm font-medium text-gray-300 mb-2"
+                  >
                     Email
                   </label>
                   <input
@@ -220,7 +242,10 @@ const Contact = () => {
                 transition={{ duration: 0.5, delay: 0.3 }}
                 viewport={{ once: true }}
               >
-                <label htmlFor="subject" className="block text-sm font-medium text-gray-300 mb-2">
+                <label
+                  htmlFor="subject"
+                  className="block text-sm font-medium text-gray-300 mb-2"
+                >
                   Subject
                 </label>
                 <input
@@ -240,7 +265,10 @@ const Contact = () => {
                 transition={{ duration: 0.5, delay: 0.4 }}
                 viewport={{ once: true }}
               >
-                <label htmlFor="message" className="block text-sm font-medium text-gray-300 mb-2">
+                <label
+                  htmlFor="message"
+                  className="block text-sm font-medium text-gray-300 mb-2"
+                >
                   Message
                 </label>
                 <textarea
@@ -278,9 +306,7 @@ const Contact = () => {
           viewport={{ once: true }}
           className="mt-16 pt-8 border-t border-gray-700 text-center"
         >
-          <p className="text-gray-400">
-            © 2025 Meena S. Built with React, Tailwind CSS & Framer Motion.
-          </p>
+          <p className="text-gray-400">© 2025 Meena S.</p>
         </motion.div>
       </div>
     </section>
