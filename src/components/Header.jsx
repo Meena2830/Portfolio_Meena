@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { MdEmail } from 'react-icons/md';
+import { MdEmail, MdMenu, MdClose } from 'react-icons/md';
 import { FaLinkedin, FaGithub } from 'react-icons/fa';
 
 const Header = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const navItems = ['About', 'Experience', 'Projects', 'Skills', 'Education', 'Contact'];
 
   const scrollToSection = (sectionId) => {
@@ -11,6 +12,7 @@ const Header = () => {
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
     }
+    setIsMenuOpen(false); // Close mobile menu after navigation
   };
 
   return (
@@ -23,18 +25,19 @@ const Header = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center py-4">
           <motion.div
-            className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent"
+            className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent"
             whileHover={{ scale: 1.05 }}
           >
             MS
           </motion.div>
 
-          <nav className="hidden md:flex space-x-8">
+          {/* Desktop Navigation */}
+          <nav className="hidden lg:flex space-x-6 xl:space-x-8">
             {navItems.map((item) => (
               <motion.button
                 key={item}
                 onClick={() => scrollToSection(item)}
-                className="text-gray-300 hover:text-blue-400 transition-colors duration-300 font-medium"
+                className="text-gray-300 hover:text-blue-400 transition-colors duration-300 font-medium text-sm xl:text-base"
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.95 }}
               >
@@ -43,37 +46,108 @@ const Header = () => {
             ))}
           </nav>
 
-          <div className="flex items-center space-x-4">
-            <motion.a
-              href="mailto:meenasethuraman30@gmail.com"
-              className="text-gray-400 hover:text-blue-400 transition-colors"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
+          {/* Mobile Menu Button */}
+          <div className="flex items-center space-x-2 lg:space-x-4">
+            {/* Social Links - Hidden on very small screens */}
+            <div className="hidden sm:flex items-center space-x-3 lg:space-x-4">
+              <motion.a
+                href="mailto:meenasethuraman30@gmail.com"
+                className="text-gray-400 hover:text-blue-400 transition-colors"
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.9 }}
+              >
+                <MdEmail size={18} className="lg:w-5 lg:h-5" />
+              </motion.a>
+              <motion.a
+                href="https://linkedin.com/in/meena-s"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-400 hover:text-blue-400 transition-colors"
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.9 }}
+              >
+                <FaLinkedin size={16} className="lg:w-4.5 lg:h-4.5" />
+              </motion.a>
+              <motion.a
+                href="https://github.com/meenasethuraman"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-400 hover:text-blue-400 transition-colors"
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.9 }}
+              >
+                <FaGithub size={16} className="lg:w-4.5 lg:h-4.5" />
+              </motion.a>
+            </div>
+
+            {/* Mobile Menu Toggle */}
+            <motion.button
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className="lg:hidden text-gray-300 hover:text-white p-2"
+              whileTap={{ scale: 0.95 }}
             >
-              <MdEmail size={20} />
-            </motion.a>
-            <motion.a
-              href="https://linkedin.com/in/meena-s"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-400 hover:text-blue-400 transition-colors"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
-            >
-              <FaLinkedin size={18} />
-            </motion.a>
-            <motion.a
-              href="https://github.com/meenasethuraman"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-400 hover:text-blue-400 transition-colors"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
-            >
-              <FaGithub size={18} />
-            </motion.a>
+              {isMenuOpen ? <MdClose size={24} /> : <MdMenu size={24} />}
+            </motion.button>
           </div>
         </div>
+
+        {/* Mobile Menu */}
+        <motion.div
+          initial={{ height: 0, opacity: 0 }}
+          animate={{
+            height: isMenuOpen ? 'auto' : 0,
+            opacity: isMenuOpen ? 1 : 0
+          }}
+          transition={{ duration: 0.3 }}
+          className="lg:hidden overflow-hidden"
+        >
+          <div className="py-4 border-t border-gray-700">
+            <nav className="flex flex-col space-y-4">
+              {navItems.map((item, index) => (
+                <motion.button
+                  key={item}
+                  onClick={() => scrollToSection(item)}
+                  className="text-gray-300 hover:text-blue-400 transition-colors duration-300 font-medium text-left py-2 px-2"
+                  initial={{ x: -20, opacity: 0 }}
+                  animate={{ x: 0, opacity: 1 }}
+                  transition={{ delay: index * 0.1 }}
+                  whileHover={{ x: 5 }}
+                >
+                  {item}
+                </motion.button>
+              ))}
+            </nav>
+
+            {/* Mobile Social Links */}
+            <div className="flex items-center space-x-4 mt-6 pt-4 border-t border-gray-700 sm:hidden">
+              <motion.a
+                href="mailto:meenasethuraman30@gmail.com"
+                className="text-gray-400 hover:text-blue-400 transition-colors"
+                whileHover={{ scale: 1.1 }}
+              >
+                <MdEmail size={20} />
+              </motion.a>
+              <motion.a
+                href="https://linkedin.com/in/meena-s"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-400 hover:text-blue-400 transition-colors"
+                whileHover={{ scale: 1.1 }}
+              >
+                <FaLinkedin size={18} />
+              </motion.a>
+              <motion.a
+                href="https://github.com/meenasethuraman"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-400 hover:text-blue-400 transition-colors"
+                whileHover={{ scale: 1.1 }}
+              >
+                <FaGithub size={18} />
+              </motion.a>
+            </div>
+          </div>
+        </motion.div>
       </div>
     </motion.header>
   );

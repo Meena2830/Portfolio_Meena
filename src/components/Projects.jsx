@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaRobot, FaHospital, FaChartBar } from 'react-icons/fa';
+import { FaRobot, FaHospital } from 'react-icons/fa';
 
 const Projects = () => {
   const projects = [
@@ -24,11 +24,12 @@ const Projects = () => {
       link: "#"
     },
     {
-      title: "DataVizXplorer",
-      technologies: "React.js, Chart.js, Redux, WebSocket",
+      title: "Sports OTT Platform",
+      technologies: "React.js, Node.js, Express.js, MongoDB, AWS, Redix, Docker, Websocket",
       description: [
-        "Built an interactive data dashboard using React.js, Chart.js, and Redux with real-time updates, dynamic visualizations (bar, line, pie, scatter), and advanced filtering/sorting.",
-        "Implemented authentication, user customization (localStorage, Context API), responsive design (CSS Grid, Flexbox), and integrated REST APIs and WebSockets; tested with Jest."
+        "Developed a full-stack sports streaming platform with real-time video streaming, user authentication, and personalized content recommendations.",
+        "Implemented responsive UI with React, managed state using Redux, and integrated with AWS services for scalable video storage and delivery.",
+        "Built RESTful APIs with Node.js and Express.js, and used MongoDB for data persistence with optimized queries for performance."
       ],
       link: "#"
     }
@@ -50,7 +51,7 @@ const Projects = () => {
           <div className="w-20 h-1 bg-gradient-to-r from-blue-400 to-purple-400 mx-auto"></div>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {projects.map((project, index) => (
             <motion.div
               key={index}
@@ -65,13 +66,38 @@ const Projects = () => {
                 whileHover={{ y: -5, boxShadow: "0 20px 40px -12px rgba(0, 0, 0, 0.5)" }}
               >
                 {/* Project Image Placeholder */}
-                <div className="h-48 bg-gradient-to-br from-gray-700 to-gray-600 flex items-center justify-center relative overflow-hidden">
-                  <motion.div
-                    className="text-6xl opacity-50"
-                    whileHover={{ scale: 1.05 }}
-                  >
-                    {index === 0 ? <FaRobot className="text-blue-400" /> : index === 1 ? <FaHospital className="text-green-400" /> : <FaChartBar className="text-purple-400" />}
-                  </motion.div>
+                <div className="h-48 bg-gradient-to-br from-gray-700 to-gray-600 relative overflow-hidden">
+                  {index === 0 ? (
+                    <motion.div
+                      className="w-full h-full bg-gradient-to-br from-blue-900 to-blue-600 flex items-center justify-center"
+                      whileHover={{ scale: 1.05 }}
+                    >
+                      <div className="text-center text-white">
+                        <div className="text-4xl mb-2">🤖</div>
+                        <div className="text-sm font-medium">AI & ML</div>
+                      </div>
+                    </motion.div>
+                  ) : index === 1 ? (
+                    <motion.div
+                      className="w-full h-full bg-gradient-to-br from-green-900 to-green-600 flex items-center justify-center"
+                      whileHover={{ scale: 1.05 }}
+                    >
+                      <div className="text-center text-white">
+                        <div className="text-4xl mb-2">🏥</div>
+                        <div className="text-sm font-medium">Healthcare</div>
+                      </div>
+                    </motion.div>
+                  ) : (
+                    <motion.div
+                      className="w-full h-full bg-gradient-to-br from-purple-900 to-purple-600 flex items-center justify-center"
+                      whileHover={{ scale: 1.05 }}
+                    >
+                      <div className="text-center text-white">
+                        <div className="text-4xl mb-2">📺</div>
+                        <div className="text-sm font-medium">Streaming</div>
+                      </div>
+                    </motion.div>
+                  )}
                   <motion.div
                     className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                     initial={false}
@@ -94,13 +120,13 @@ const Projects = () => {
                     ))}
                   </ul>
 
-                  <motion.button
+                  {/* <motion.button
                     className="w-full py-2 px-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-medium hover:shadow-lg transition-all duration-300"
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                   >
                     View Project
-                  </motion.button>
+                  </motion.button> */}
                 </div>
               </motion.div>
             </motion.div>

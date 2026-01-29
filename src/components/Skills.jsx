@@ -62,7 +62,7 @@ const Skills = () => {
           <div className="w-20 h-1 bg-gradient-to-r from-blue-400 to-purple-400 mx-auto"></div>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
           {/* Skills Categories */}
           <div className="space-y-8">
             {skillCategories.map((category, categoryIndex) => (

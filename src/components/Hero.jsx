@@ -17,15 +17,15 @@ const Hero = () => {
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.2 }}
-          className="mb-8"
+          className="mb-6 sm:mb-8"
         >
-          <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white mb-3 sm:mb-4">
             <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
               Meena S
             </span>
           </h1>
           <motion.h2
-            className="text-2xl md:text-4xl font-semibold text-gray-100 mb-6"
+            className="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl font-semibold text-gray-100 mb-4 sm:mb-6"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.4 }}
@@ -38,12 +38,12 @@ const Hero = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.6 }}
-          className="max-w-3xl mx-auto mb-8"
+          className="max-w-3xl mx-auto mb-6 sm:mb-8 px-4 sm:px-0"
         >
-          <p className="text-lg md:text-xl text-gray-100 leading-relaxed">
-            MERN Stack Developer with 1+ year of professional experience building scalable, responsive web applications.
-            Strong expertise in React.js, JavaScript, HTML, CSS, and growing hands-on experience with Node.js,
-            Express.js, and MongoDB.
+          <p className="text-base sm:text-lg md:text-xl text-gray-100 leading-relaxed text-center">
+            MERN Stack Developer with 1.5+ year of professional experience building scalable,
+            responsive web applications. Strong expertise in React.js, JavaScript, HTML, CSS, and growing hands-on
+            experience with Node.js, Express.js, and MongoDB.
           </p>
         </motion.div>
 
