@@ -1,12 +1,14 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { FaBriefcase } from 'react-icons/fa';
 
 const Experience = () => {
   const experiences = [
     {
       company: "Least Action Company",
       position: "Associate Software Engineer",
-      period: "September 2025 – Present",
+      period: "Sep 2025 – Present",
+      color: "purple",
       description: [
         "Working as a MERN Stack Developer, contributing to both frontend and backend development.",
         "Developing and maintaining React.js user interfaces with a focus on performance, reusability, and clean architecture.",
@@ -18,7 +20,8 @@ const Experience = () => {
     {
       company: "T-Machine Software Solutions",
       position: "Associate Software Engineer",
-      period: "August 2024 – August 2025",
+      period: "Aug 2024 – Aug 2025",
+      color: "blue",
       description: [
         "Optimized and maintained Task, Course, and Dashboard pages using React.js, TypeScript, and Redux, migrating class components to functional ones.",
         "Developed responsive and scalable UIs using HTML5, Tailwind CSS, SASS, and CSS3, enhancing cross-platform performance.",
@@ -28,7 +31,8 @@ const Experience = () => {
     {
       company: "Factentry Data Solutions Pvt Ltd",
       position: "Trainee Research Analyst",
-      period: "July 2023 – October 2023",
+      period: "Jul 2023 – Oct 2023",
+      color: "purple",
       description: [
         "Researched and verified financial and regulatory documents such as prospectuses and Final Terms from issuer websites, stock exchanges, and trusted third-party sources to ensure data quality and compliance.",
         "Maintained and validated reference data for fixed-income securities, improving data accuracy, consistency, and accessibility across systems.",
@@ -38,75 +42,147 @@ const Experience = () => {
   ];
 
   return (
-    <section id="experience" className="py-20 bg-black">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="experience" className="py-24 bg-black text-white relative overflow-hidden">
+      {/* Decorative Orbs */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-[20%] left-[-15%] w-[600px] h-[600px] bg-purple-600/5 rounded-full blur-[140px]"></div>
+        <div className="absolute bottom-[20%] right-[-15%] w-[600px] h-[600px] bg-blue-600/5 rounded-full blur-[140px]"></div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        
+        {/* Header Block */}
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 0, y: 35 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-20"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+          <span className="text-xs sm:text-sm font-bold tracking-widest text-purple-400 uppercase">
+            Work Experience
+          </span>
+          <h2 className="text-4xl md:text-5xl font-extrabold text-white mt-2 mb-4 tracking-tight">
             Experience
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-blue-400 to-purple-400 mx-auto"></div>
+          <div className="w-24 h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 mx-auto mt-4 rounded-full"></div>
+          <p className="text-gray-400 text-sm sm:text-base mt-6 max-w-md mx-auto">
+            My professional journey and the impact I've created.
+          </p>
         </motion.div>
 
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-0">
-          {/* Timeline line */}
-          <div className="absolute left-8 sm:left-6 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-blue-400 to-purple-400 transform md:-translate-x-0.5"></div>
+        {/* Timeline Layout */}
+        <div className="relative max-w-5xl mx-auto">
+          {/* Vertical Line */}
+          <div className="absolute left-[30px] lg:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-purple-500 via-blue-500 to-purple-900/60 transform lg:-translate-x-1/2 pointer-events-none"></div>
 
-          {experiences.map((exp, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, x: index % 2 === 0 ? -100 : 100 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: index * 0.2 }}
-              viewport={{ once: true }}
-              className="relative mb-12 md:mb-16"
-            >
-              {/* Timeline dot */}
-              <motion.div
-                className="absolute left-6 md:left-1/2 w-4 h-4 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full transform md:-translate-x-2 border-4 border-gray-900 shadow-lg z-10"
-                whileHover={{ scale: 1.1 }}
-              />
+          <div className="space-y-12 lg:space-y-16">
+            {experiences.map((exp, index) => {
+              const isLeft = index % 2 === 0;
+              const isPurple = exp.color === 'purple';
+              
+              return (
+                <div 
+                  key={index} 
+                  className={`relative flex flex-col lg:flex-row items-start lg:items-center justify-between w-full`}
+                >
+                  {/* Desktop alignment block spacer */}
+                  <div className={`hidden lg:block w-[45%] ${isLeft ? 'order-3' : 'order-1'}`}></div>
 
-              {/* Card */}
-              <motion.div
-                className={`ml-16 md:ml-0 bg-gray-800 rounded-xl shadow-lg p-6 md:p-8 hover:shadow-xl transition-shadow duration-300 ${
-                  index % 2 === 0
-                    ? 'md:mr-auto md:ml-0 md:max-w-lg'
-                    : 'md:ml-auto md:mr-0 md:max-w-lg'
-                }`}
-                whileHover={{ y: -3, boxShadow: "0 15px 35px -8px rgba(0, 0, 0, 0.4)" }}
-              >
-                <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
-                  <h3 className="text-xl md:text-2xl font-bold text-white">{exp.position}</h3>
-                  <span className="text-sm text-blue-400 font-semibold bg-blue-900 px-3 py-1 rounded-full mt-2 md:mt-0">
-                    {exp.period}
-                  </span>
-                </div>
-                <h4 className="text-lg font-semibold text-purple-300 mb-4">{exp.company}</h4>
-                <ul className="space-y-2">
-                  {exp.description.map((item, itemIndex) => (
-                    <motion.li
-                      key={itemIndex}
-                      initial={{ opacity: 0, x: -20 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      transition={{ duration: 0.5, delay: itemIndex * 0.1 }}
+                  {/* Central Timeline Dot */}
+                  <div className="absolute left-[21px] lg:left-1/2 lg:-translate-x-1/2 w-4.5 h-4.5 rounded-full bg-black border-4 border-zinc-900 z-20 flex items-center justify-center order-2">
+                    <div 
+                      className={`w-2.5 h-2.5 rounded-full border-2 bg-black transition-transform duration-300 ${
+                        isPurple 
+                          ? 'border-purple-500 shadow-[0_0_10px_rgba(168,85,247,0.8)]' 
+                          : 'border-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.8)]'
+                      }`}
+                    ></div>
+                  </div>
+
+                  {/* Experience Card */}
+                  <div className={`w-full lg:w-[45%] pl-16 lg:pl-0 ${isLeft ? 'order-1' : 'order-3'}`}>
+                    <motion.div
+                      initial={{ opacity: 0, x: isLeft ? -40 : 40, y: 15 }}
+                      whileInView={{ opacity: 1, x: 0, y: 0 }}
                       viewport={{ once: true }}
-                      className="flex items-start space-x-2"
+                      transition={{ duration: 0.6, delay: 0.1 }}
+                      className="bg-zinc-950/40 border border-zinc-800/80 rounded-2xl p-6 sm:p-8 backdrop-blur-md shadow-xl hover:shadow-[0_0_25px_rgba(99,102,241,0.15)] hover:border-zinc-700/80 transition-all duration-300 relative group"
                     >
-                      <span className="text-blue-300 mt-1 text-sm">•</span>
-                      <span className="text-gray-100 leading-relaxed">{item}</span>
-                    </motion.li>
-                  ))}
-                </ul>
-              </motion.div>
-            </motion.div>
-          ))}
+                      {/* Card Header */}
+                      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
+                        
+                        {/* Title & Icon container */}
+                        <div className="flex items-center gap-4">
+                          {/* Briefcase Icon Container */}
+                          <div 
+                            className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 border ${
+                              isPurple 
+                                ? 'bg-purple-500/10 border-purple-500/25 text-purple-400 shadow-[0_0_15px_rgba(168,85,247,0.15)]' 
+                                : 'bg-blue-500/10 border-blue-500/25 text-blue-400 shadow-[0_0_15px_rgba(59,130,246,0.15)]'
+                            }`}
+                          >
+                            <FaBriefcase className="text-lg" />
+                          </div>
+
+                          <div className="flex flex-col text-left">
+                            <h3 className="text-lg sm:text-xl font-bold text-white leading-tight">
+                              {exp.position}
+                            </h3>
+                            <span 
+                              className={`text-sm font-semibold mt-1 ${
+                                isPurple ? 'text-purple-400' : 'text-blue-400'
+                              }`}
+                            >
+                              {exp.company}
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Date Period Badge */}
+                        <div 
+                          className={`px-3 py-1.5 rounded-xl border text-xs font-semibold self-start sm:self-center shrink-0 ${
+                            isPurple 
+                              ? 'bg-purple-950/30 border-purple-800/40 text-purple-300' 
+                              : 'bg-blue-950/30 border-blue-800/40 text-blue-300'
+                          }`}
+                        >
+                          {exp.period}
+                        </div>
+
+                      </div>
+
+                      {/* Divider */}
+                      <div className="w-full h-[1px] bg-zinc-800/60 mb-5"></div>
+
+                      {/* Bullets Description */}
+                      <ul className="space-y-3.5">
+                        {exp.description.map((bullet, bulletIdx) => (
+                          <li key={bulletIdx} className="flex items-start gap-3 text-left">
+                            <span 
+                              className={`w-1.5 h-1.5 rounded-full mt-2 shrink-0 ${
+                                isPurple ? 'bg-purple-400 shadow-[0_0_6px_rgba(168,85,247,0.6)]' : 'bg-blue-400 shadow-[0_0_6px_rgba(59,130,246,0.6)]'
+                              }`}
+                            ></span>
+                            <span className="text-gray-400 text-sm sm:text-base leading-relaxed">
+                              {bullet}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+
+                    </motion.div>
+                  </div>
+
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Small closing node at the bottom of the timeline line */}
+          <div className="absolute left-[27.5px] lg:left-1/2 lg:-translate-x-1/2 bottom-[-16px] w-2 h-2 rounded-full bg-zinc-800 border border-zinc-700 pointer-events-none"></div>
         </div>
+
       </div>
     </section>
   );

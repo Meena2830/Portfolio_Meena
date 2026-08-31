@@ -1,142 +1,181 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaGraduationCap, FaBook, FaStar, FaRocket } from 'react-icons/fa';
+import { FaGraduationCap, FaCalendarAlt, FaBookOpen, FaPaperPlane, FaShieldAlt } from 'react-icons/fa';
+import { MdLocationOn } from 'react-icons/md';
+import collegeImg from '../assets/college.jpg';
+
+// Custom-styled SVG shield logo for Kingston College to match the design
+const KingstonLogo = () => (
+  <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#091b33] border border-blue-800/30 flex flex-col items-center justify-center p-1 shrink-0 text-white shadow-[0_0_15px_rgba(30,64,175,0.2)]">
+    <span className="text-[7.5px] font-extrabold tracking-widest text-blue-300 leading-none uppercase mb-1">Kingston</span>
+    <svg className="w-7 h-7 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.168.477 4 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4 1.253" />
+    </svg>
+  </div>
+);
 
 const Education = () => {
-  const education = {
-    degree: "Bachelor of Engineering in Computer Science Engineering",
-    institution: "Kingston Engineering College",
-    location: "Vellore, Tamil Nadu",
-    period: "2019 – 2023",
-    grade: "CGPA: 8.6/10"
-  };
-
   return (
-    <section id="education" className="py-20 bg-gray-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="education" className="py-24 bg-black text-white relative overflow-hidden">
+      {/* Decorative Orbs */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-[20%] left-[-15%] w-[500px] h-[500px] bg-blue-600/5 rounded-full blur-[120px]"></div>
+        <div className="absolute bottom-[20%] right-[-15%] w-[500px] h-[500px] bg-purple-600/5 rounded-full blur-[120px]"></div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        
+        {/* Header Block */}
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 0, y: 35 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-20"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Education
+          <div className="flex items-center justify-center gap-4 mb-2">
+            <div className="w-10 h-[2px] bg-gradient-to-r from-blue-500 to-transparent"></div>
+            <span className="text-xs sm:text-sm font-bold tracking-widest text-gray-400 uppercase">
+              My Journey
+            </span>
+            <div className="w-10 h-[2px] bg-gradient-to-l from-purple-500 to-transparent"></div>
+          </div>
+          <h2 className="text-4xl md:text-5xl font-extrabold text-white mt-1 mb-4 tracking-tight">
+            Edu<span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">cation</span>
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-blue-400 to-purple-400 mx-auto"></div>
+          <p className="text-gray-400 text-sm sm:text-base mt-4 max-w-md mx-auto">
+            Building a strong foundation for a better tomorrow
+          </p>
         </motion.div>
 
-        <div className="max-w-4xl mx-auto">
+        {/* Main Card */}
+        <div className="max-w-5xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8 }}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="relative"
+            transition={{ duration: 0.8 }}
+            className="bg-zinc-950/40 border border-zinc-800/80 rounded-3xl p-6 sm:p-8 lg:p-10 backdrop-blur-md shadow-2xl relative"
           >
-            {/* 3D Card Effect */}
-            <div className="perspective-1000">
-              <motion.div
-                className="bg-gradient-to-br from-gray-800 to-gray-700 rounded-2xl shadow-2xl p-8 md:p-12"
-                whileHover={{ y: -5, boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.5)" }}
-                transition={{ duration: 0.3 }}
-              >
+            
+            {/* Split layout: Image and content */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center mb-8">
+              
+              {/* College Campus Photo Column */}
+              <div className="lg:col-span-5 relative w-full aspect-[4/3] rounded-2xl overflow-hidden border border-zinc-800/60 z-10">
+                <img
+                  src={collegeImg}
+                  alt="Kingston Engineering College"
+                  className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700 ease-out"
+                />
+                
+                {/* Location Badge overlay */}
+                <div className="absolute bottom-4 left-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/75 border border-zinc-800/50 text-xs text-gray-300 backdrop-blur-sm shadow-lg">
+                  <MdLocationOn className="text-blue-400 text-sm" />
+                  <span>Vellore, Tamil Nadu</span>
+                </div>
+              </div>
 
-
-                <div className="text-center mb-8">
-                  <motion.div
-                    className="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-gray-700 to-gray-600 rounded-full flex items-center justify-center"
-                    whileHover={{ scale: 1.1 }}
-                  >
-                    <FaGraduationCap className="text-4xl text-blue-400" />
-                  </motion.div>
-                  <motion.h3
-                    className="text-2xl md:text-3xl font-bold text-white mb-2"
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: 0.2 }}
-                    viewport={{ once: true }}
-                  >
-                    {education.degree}
-                  </motion.h3>
-                  <motion.p
-                    className="text-lg text-purple-400 font-semibold mb-1"
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: 0.3 }}
-                    viewport={{ once: true }}
-                  >
-                    {education.institution}
-                  </motion.p>
-                  <motion.p
-                    className="text-gray-100 mb-4"
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: 0.4 }}
-                    viewport={{ once: true }}
-                  >
-                    {education.location}
-                  </motion.p>
-                  <motion.div
-                    className="flex flex-col sm:flex-row items-center justify-center space-y-2 sm:space-y-0 sm:space-x-6 mb-6"
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: 0.5 }}
-                    viewport={{ once: true }}
-                  >
-                    <span className="px-4 py-2 bg-blue-800 text-blue-200 rounded-full text-sm font-medium">
-                      {education.period}
-                    </span>
-                    <span className="px-4 py-2 bg-green-800 text-green-200 rounded-full text-sm font-medium">
-                      {education.grade}
-                    </span>
-                  </motion.div>
+              {/* College Information Column */}
+              <div className="lg:col-span-7 flex flex-col items-start text-left">
+                
+                {/* Degree Tag */}
+                <div className="px-3.5 py-1.5 rounded-xl bg-purple-950/30 border border-purple-800/40 text-purple-300 text-xs font-semibold mb-4 shrink-0">
+                  B.E. Degree
                 </div>
 
-                {/* Achievement highlights */}
-                <motion.div
-                  className="grid grid-cols-1 md:grid-cols-3 gap-6"
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8, delay: 0.6 }}
-                  viewport={{ once: true }}
-                >
-                  <div className="text-center">
-                    <motion.div
-                      className="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-3"
-                      whileHover={{ scale: 1.1 }}
-                    >
-                      <FaBook className="text-white text-xl" />
-                    </motion.div>
-                    <h4 className="font-semibold text-white mb-1">Computer Science</h4>
-                    <p className="text-sm text-gray-100">Specialized in software engineering</p>
+                {/* Degree Title */}
+                <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white leading-tight mb-6">
+                  Bachelor of Engineering in Computer Science Engineering
+                </h3>
+
+                {/* Institution Block */}
+                <div className="flex items-center gap-4 mb-8">
+                  <KingstonLogo />
+                  <div className="flex flex-col text-left">
+                    <h4 className="text-base sm:text-lg font-bold text-white leading-tight">
+                      Kingston Engineering College
+                    </h4>
+                    <span className="text-[11px] sm:text-xs text-gray-400 font-medium tracking-wide mt-1">
+                      Knowledge &nbsp;|&nbsp; Character &nbsp;|&nbsp; Progress
+                    </span>
                   </div>
-                  <div className="text-center">
-                    <motion.div
-                      className="w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-3"
-                      whileHover={{ scale: 1.1 }}
-                    >
-                      <FaStar className="text-white text-xl" />
-                    </motion.div>
-                    <h4 className="font-semibold text-white mb-1">High Achiever</h4>
-                    <p className="text-sm text-gray-100">8.6 CGPA recognition</p>
+                </div>
+
+                {/* Stats row */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
+                  
+                  {/* Stat 1: Duration */}
+                  <div className="flex items-center gap-4 p-4 rounded-2xl bg-zinc-900/20 border border-zinc-800/50">
+                    <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-blue-500/10 border border-blue-500/20 text-blue-400 shrink-0">
+                      <FaCalendarAlt className="text-lg" />
+                    </div>
+                    <div className="flex flex-col">
+                      <span className="text-xs text-gray-400 font-medium leading-none mb-1.5">Duration</span>
+                      <span className="text-sm sm:text-base font-bold text-white">2019 – 2023</span>
+                    </div>
                   </div>
-                  <div className="text-center">
-                    <motion.div
-                      className="w-12 h-12 bg-gradient-to-br from-green-500 to-green-600 rounded-full flex items-center justify-center mx-auto mb-3"
-                      whileHover={{ scale: 1.1 }}
-                    >
-                      <FaRocket className="text-white text-xl" />
-                    </motion.div>
-                    <h4 className="font-semibold text-white mb-1">4 Years</h4>
-                    <p className="text-sm text-gray-100">Comprehensive education</p>
+
+                  {/* Stat 2: CGPA */}
+                  <div className="flex items-center gap-4 p-4 rounded-2xl bg-zinc-900/20 border border-zinc-800/50">
+                    <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-blue-500/10 border border-blue-500/20 text-blue-400 shrink-0">
+                      <FaGraduationCap className="text-lg" />
+                    </div>
+                    <div className="flex flex-col">
+                      <span className="text-xs text-gray-400 font-medium leading-none mb-1.5">CGPA</span>
+                      <span className="text-sm sm:text-base font-bold text-white">8.6 / 10</span>
+                    </div>
                   </div>
-                </motion.div>
-              </motion.div>
+
+                </div>
+
+              </div>
+
             </div>
+
+            {/* Bottom highlights container */}
+            <div className="w-full bg-zinc-900/20 border border-zinc-850 rounded-2xl p-6 mt-8">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-4 divide-y md:divide-y-0 md:divide-x divide-zinc-800/40">
+                
+                {/* Column 1: CS */}
+                <div className="flex items-center gap-4 pt-0">
+                  <div className="w-12 h-12 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(59,130,246,0.1)]">
+                    <FaBookOpen className="text-base" />
+                  </div>
+                  <div className="flex flex-col text-left">
+                    <span className="text-sm sm:text-base font-bold text-white">Computer Science</span>
+                    <span className="text-xs text-gray-400 mt-0.5">Specialized in software engineering</span>
+                  </div>
+                </div>
+
+                {/* Column 2: Achiever */}
+                <div className="flex items-center gap-4 pt-4 md:pt-0 pl-0 md:pl-6">
+                  <div className="w-12 h-12 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(59,130,246,0.1)]">
+                    <FaPaperPlane className="text-base" />
+                  </div>
+                  <div className="flex flex-col text-left">
+                    <span className="text-sm sm:text-base font-bold text-white">High Achiever</span>
+                    <span className="text-xs text-gray-400 mt-0.5">Academic excellence</span>
+                  </div>
+                </div>
+
+                {/* Column 3: Years */}
+                <div className="flex items-center gap-4 pt-4 md:pt-0 pl-0 md:pl-6">
+                  <div className="w-12 h-12 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(59,130,246,0.1)]">
+                    <FaShieldAlt className="text-base" />
+                  </div>
+                  <div className="flex flex-col text-left">
+                    <span className="text-sm sm:text-base font-bold text-white">4 Years</span>
+                    <span className="text-xs text-gray-400 mt-0.5">Full-time program</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
           </motion.div>
         </div>
+
       </div>
     </section>
   );

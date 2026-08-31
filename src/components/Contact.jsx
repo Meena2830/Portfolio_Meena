@@ -81,13 +81,13 @@ const Contact = () => {
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="space-y-8"
+            className="space-y-10"
           >
-            <div>
-              <h3 className="text-2xl font-bold text-white mb-6">
+            <div className="max-w-xl">
+              <h3 className="text-2xl sm:text-3xl font-bold text-white mb-8">
                 Let's Connect
               </h3>
-              <div className="space-y-6">
+              <div className="space-y-7">
                 {contactInfo.map((info, index) => (
                   <motion.div
                     key={index}
@@ -95,20 +95,22 @@ const Contact = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: index * 0.1 }}
                     viewport={{ once: true }}
-                    className="flex items-center space-x-4"
+                    className="flex items-center gap-5"
                   >
                     <motion.div
-                      className="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white text-xl"
+                      className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-purple-600 text-xl text-white sm:h-16 sm:w-16"
                       whileHover={{ scale: 1.1, rotate: 5 }}
                     >
                       {info.icon}
                     </motion.div>
-                    <div>
-                      <h4 className="font-semibold text-white">{info.title}</h4>
+                    <div className="min-w-0 flex-1">
+                      <h4 className="text-lg font-semibold text-white sm:text-xl">
+                        {info.title}
+                      </h4>
                       {info.link !== "#" ? (
                         <a
                           href={info.link}
-                          className="text-gray-100 hover:text-blue-300 transition-colors"
+                          className="mt-1 block break-words text-base leading-relaxed text-gray-100 transition-colors hover:text-blue-300 sm:text-lg"
                           target={
                             info.link.startsWith("http") ? "_blank" : undefined
                           }
@@ -121,7 +123,9 @@ const Contact = () => {
                           {info.value}
                         </a>
                       ) : (
-                        <span className="text-gray-100">{info.value}</span>
+                        <span className="mt-1 block text-base leading-relaxed text-gray-100 sm:text-lg">
+                          {info.value}
+                        </span>
                       )}
                     </div>
                   </motion.div>
@@ -136,15 +140,15 @@ const Contact = () => {
               transition={{ duration: 0.8, delay: 0.4 }}
               viewport={{ once: true }}
             >
-              <h4 className="text-lg font-semibold text-white mb-4">
+              <h4 className="text-2xl font-bold text-white mb-6">
                 Follow Me
               </h4>
-              <div className="flex space-x-4">
+              <div className="flex items-center gap-5">
                 <motion.a
                   href="https://linkedin.com/in/meena-s"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white hover:bg-blue-700 transition-colors"
+                  className="flex h-14 w-14 items-center justify-center rounded-full bg-blue-600 text-white transition-colors hover:bg-blue-700 sm:h-16 sm:w-16"
                   whileHover={{ scale: 1.1, y: -2 }}
                   whileTap={{ scale: 0.95 }}
                 >
@@ -154,7 +158,7 @@ const Contact = () => {
                   href="https://github.com/meenasethuraman"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center text-white hover:bg-gray-900 transition-colors"
+                  className="flex h-14 w-14 items-center justify-center rounded-full bg-gray-800 text-white transition-colors hover:bg-gray-900 sm:h-16 sm:w-16"
                   whileHover={{ scale: 1.1, y: -2 }}
                   whileTap={{ scale: 0.95 }}
                 >
@@ -162,7 +166,7 @@ const Contact = () => {
                 </motion.a>
                 <motion.a
                   href="mailto:meenasethuraman30@gmail.com"
-                  className="w-12 h-12 bg-red-500 rounded-full flex items-center justify-center text-white hover:bg-red-600 transition-colors"
+                  className="flex h-14 w-14 items-center justify-center rounded-full bg-red-500 text-white transition-colors hover:bg-red-600 sm:h-16 sm:w-16"
                   whileHover={{ scale: 1.1, y: -2 }}
                   whileTap={{ scale: 0.95 }}
                 >

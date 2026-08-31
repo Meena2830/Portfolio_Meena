@@ -1,6 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaRobot, FaHospital } from 'react-icons/fa';
+import project1Image from '../assets/project1.png';
+import project2Image from '../assets/project2.png';
+import project3Image from '../assets/project3.png';
 
 const Projects = () => {
   const projects = [
@@ -12,25 +14,31 @@ const Projects = () => {
         "Built responsive UI with React, TypeScript, React Hook Form, and managed state using Redux.",
         "Integrated secure email verification and authentication to enhance user access control."
       ],
-      link: "#"
-    },
-    {
-      title: "Tvaster Genkalp",
-      technologies: "React, NodeJs, ExpressJs, MongoDB",
-      description: [
-        "Developed a full-stack healthcare platform using the MERN stack (MongoDB, Express.js, React.js, Node.js) with role-based dashboards (Admin, Doctor, Patient), JWT authentication, protected routes, and middleware-driven multi-role workflows.",
-        "Built responsive dashboards integrated with RESTful APIs, real-time data updates, CORS configuration, production-ready deployments, and Cloudinary for secure document upload, storage, and optimized URL-based media delivery."
-      ],
+      image: project1Image,
       link: "#"
     },
     {
       title: "Sports OTT Platform",
-      technologies: "React.js, Node.js, Express.js, MongoDB, AWS, Redix, Docker, Websocket",
+      technologies: "React, Node.js, Express.js, MongoDB, Mux, WebSockets, Redis, Docker",
       description: [
-        "Developed a full-stack sports streaming platform with real-time video streaming, user authentication, and personalized content recommendations.",
-        "Implemented responsive UI with React, managed state using Redux, and integrated with AWS services for scalable video storage and delivery.",
-        "Built RESTful APIs with Node.js and Express.js, and used MongoDB for data persistence with optimized queries for performance."
+        "Developed a scalable Sports OTT web platform using the MERN stack with live match streaming, highlights, schedules, scores, and role-based access for Admin and User roles, implementing JWT authentication and protected routes.",
+        "Integrated Mux for secure, low-latency live video streaming and on-demand playback, with custom video controls, optimized playback IDs, and responsive UI for live match experiences.",
+        "Implemented real-time match updates including scores, commentary, and match status using WebSockets, ensuring instant data synchronization across thousands of concurrent users.",
+        "Used Redis for caching live match data, session management, and high-frequency read optimization to improve performance during peak live streaming traffic."
       ],
+      image: project2Image,
+      link: "#"
+    },
+    {
+      title: "Gloaro Enterprise Platform",
+      technologies: "React.js, Node.js, Express.js, MongoDB, Redux, JWT",
+      description: [
+        "Developed a large-scale enterprise business networking and membership management platform using the MERN stack with role-based dashboards for Super Admin, Admin, Regional, State, District, Area, Chapter, Vendor, Community, and Member users.",
+        "Built dynamic Role-Based Access Control and Permission-Based Access Control with permission management, protected routes, and configurable modules for secure access across multiple user roles.",
+        "Developed membership onboarding, approval workflow, referral management, chapter management, vendor marketplace, and business networking modules integrated with REST APIs.",
+        "Implemented reusable React components, Redux state management, JWT authentication, responsive dashboards, analytics, and optimized MongoDB queries for scalable performance."
+      ],
+      image: project3Image,
       link: "#"
     }
   ];
@@ -65,39 +73,15 @@ const Projects = () => {
                 className="bg-gray-800 rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300"
                 whileHover={{ y: -5, boxShadow: "0 20px 40px -12px rgba(0, 0, 0, 0.5)" }}
               >
-                {/* Project Image Placeholder */}
+                {/* Project Image */}
                 <div className="h-48 bg-gradient-to-br from-gray-700 to-gray-600 relative overflow-hidden">
-                  {index === 0 ? (
-                    <motion.div
-                      className="w-full h-full bg-gradient-to-br from-blue-900 to-blue-600 flex items-center justify-center"
-                      whileHover={{ scale: 1.05 }}
-                    >
-                      <div className="text-center text-white">
-                        <div className="text-4xl mb-2">🤖</div>
-                        <div className="text-sm font-medium">AI & ML</div>
-                      </div>
-                    </motion.div>
-                  ) : index === 1 ? (
-                    <motion.div
-                      className="w-full h-full bg-gradient-to-br from-green-900 to-green-600 flex items-center justify-center"
-                      whileHover={{ scale: 1.05 }}
-                    >
-                      <div className="text-center text-white">
-                        <div className="text-4xl mb-2">🏥</div>
-                        <div className="text-sm font-medium">Healthcare</div>
-                      </div>
-                    </motion.div>
-                  ) : (
-                    <motion.div
-                      className="w-full h-full bg-gradient-to-br from-purple-900 to-purple-600 flex items-center justify-center"
-                      whileHover={{ scale: 1.05 }}
-                    >
-                      <div className="text-center text-white">
-                        <div className="text-4xl mb-2">📺</div>
-                        <div className="text-sm font-medium">Streaming</div>
-                      </div>
-                    </motion.div>
-                  )}
+                  <motion.img
+                    src={project.image}
+                    alt={`${project.title} preview`}
+                    className="w-full h-full object-cover"
+                    whileHover={{ scale: 1.05 }}
+                    transition={{ duration: 0.3 }}
+                  />
                   <motion.div
                     className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                     initial={false}
